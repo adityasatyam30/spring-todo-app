@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Advanced To-Do List</title>
+  <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+  <div class="todo-container">
+    <h2>Advanced To-Do List</h2>
+
+    <!-- Add Task Form -->
+    <form action="#" th:action="@{/todo}" method="post">
+      <input type="text" id="name" name="name" placeholder="Task Name" required><br><br>
+
+      <label>Start Time:</label>
+      <input type="time" id="startTime" name="startTime" required><br><br>
+
+      <label>End Time:</label>
+      <input type="time" id="endTime" name="endTime" required><br><br>
+
+      <textarea id="description" name="description" placeholder="Description (optional)"></textarea><br><br>
+
+      <button type="submit">Add Task</button>
+    </form>
+
+    <!-- Task List -->
+    <ul>
+      <li th:each="task : ${tasks}">
+        <strong th:text="${task.name}"></strong> <br>
+        <span>
+          From: <span th:text="${task.startTime}"></span> 
+          To: <span th:text="${task.endTime}"></span>
+        </span> <br>
+        <span th:text="${task.description}"></span> <br>
+        <a th:href="@{/delete/{id}(id=${task.id})}" class="delete-btn">Delete</a>
+      </li>
+    </ul>
+  </div>
+</body>
+</html>
